@@ -18,20 +18,29 @@ def main() -> int:
     script_dir = Path(__file__).resolve().parent
     source = script_dir / "entry.txt"
     if not source.is_file():
-        print(f"error: fortune source file not found: {source}", file=sys.stderr)
+        print(
+            f"error: fortune source file missing: expected entry.txt beside main.py at {source}",
+            file=sys.stderr,
+        )
         return 1
 
     text = source.read_text(encoding="utf-8")
     line = text.strip()
     if not line:
-        print("error: entry.txt is empty or only whitespace", file=sys.stderr)
+        print(
+            "error: entry.txt is empty after stripping whitespace; expected 1-80 characters on one line",
+            file=sys.stderr,
+        )
         return 1
     if "\n" in line or "\r" in line:
-        print("error: entry.txt must hold a single line", file=sys.stderr)
+        print(
+            "error: entry.txt must contain exactly one line with no embedded newline characters",
+            file=sys.stderr,
+        )
         return 1
     if len(line) > MAX_CHARS:
         print(
-            f"error: entry.txt holds {len(line)} characters; the gate allows at most {MAX_CHARS}",
+            f"error: entry.txt is {len(line)} characters; gate limit is {MAX_CHARS} characters maximum",
             file=sys.stderr,
         )
         return 1
